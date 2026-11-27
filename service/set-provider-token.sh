@@ -87,6 +87,10 @@ if [[ "$TOKEN" != aop_* ]]; then
 	echo "that does not look like an Amp provider token; expected aop_..." >&2
 	exit 1
 fi
+if [[ "$TOKEN" == aop_*aop_* ]]; then
+	echo "that looks like two tokens concatenated; paste only one" >&2
+	exit 1
+fi
 if (( ${#TOKEN} < 20 )); then
 	echo "that token is too short; copy the whole token from Amp" >&2
 	exit 1
@@ -125,6 +129,7 @@ token = pathlib.Path(sys.argv[2]).read_text().strip()
 if (
 	not token.startswith("aop_")
 	or len(token) < 20
+	or token.count("aop_") != 1
 	or re.search(r"\s", token)
 ):
 	raise SystemExit("the new token does not look like an Amp provider token")

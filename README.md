@@ -330,7 +330,7 @@ If Amp revokes the provider token, generate a new one in **Settings → Orbs** f
 ./service/set-provider-token.sh <profile>
 ```
 
-The script reads the token from the terminal without echo, updates the unit's `EnvironmentFile` at mode `600`, restarts `amp-orb-provider@<profile>`, and waits for `Orb provider started` in the journal. It asks systemd which env file the unit uses, so it also works when the installer used a custom path. The restart briefly makes the provider unavailable; retry the thread after a few seconds.
+The script reads the token from the terminal without echo, updates the unit's `EnvironmentFile` at mode `600`, restarts `amp-orb-provider@<profile>`, and waits for `Orb provider started` in the journal. It asks systemd which env file the unit uses, so it also works when the installer used a custom path. It rejects malformed or doubled tokens (two `aop_` prefixes). The restart briefly makes the provider unavailable; retry the thread after a few seconds.
 
 To feed the token from a secret manager instead of a terminal, pipe one line:
 
